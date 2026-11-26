@@ -24,7 +24,7 @@ const CV = {
       period: "Sep 2020 — Aug 2026",
       title: "Ph.D. in Brain and Cognitive Engineering",
       org: "Korea Advanced Institute of Science and Technology (KAIST)",
-      detail: "Integrated M.S.–Ph.D. program, advised by Prof. Seongjun Park and Prof. Young-gyun Park · Thesis: Non-genetic Bimodal Neuromodulation using Fiber-based Neural Probe and Gold Nanorod"
+      detail: "Integrated M.S.–Ph.D. program, advised by Prof. Seongjun Park and Prof. Young-Gyun Park · Thesis: Non-genetic Bimodal Neuromodulation using Fiber-based Neural Probe and Gold Nanorod"
     },
     {
       period: "Mar 2015 — Aug 2020",
@@ -52,7 +52,7 @@ const CV = {
       period: "Sep 2020 — Aug 2026",
       title: "Doctoral Researcher",
       org: "Bio and Neural Interfaces Laboratory, KAIST",
-      detail: "Advised by Prof. Seongjun Park and Prof. Young-gyun Park",
+      detail: "Advised by Prof. Seongjun Park and Prof. Young-Gyun Park",
       bullets: [
         "Built multifunctional fiber neural probes by thermal drawing, integrating a microfluidic channel, an optical waveguide and recording electrodes in one filament, and characterized their optical, fluidic, electrical and mechanical properties",
         "Synthesized gold nanorods and exchanged their surface ligands for cholesterol-terminated PEG to make them biocompatible and membrane-anchoring",
