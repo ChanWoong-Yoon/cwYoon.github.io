@@ -330,6 +330,18 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--signal);
   font-size: .875rem;
 }
+/* 공동 제1저자 각주. 저자 줄 바로 아래에 붙으므로 들여쓰지 않는다. */
+.pub-equal {
+  font-size: .8125rem;
+  color: var(--ink-soft);
+  margin: 0 0 .2rem;
+  max-width: var(--measure);
+}
+.pub-authors sup {
+  font-size: .7em;
+  line-height: 0;
+  vertical-align: super;
+}
 .pub-links {
   display: flex;
   flex-wrap: wrap;

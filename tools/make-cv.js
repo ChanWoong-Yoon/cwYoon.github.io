@@ -14,9 +14,17 @@ const esc = s => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const aliases = (PROFILE.aliases || []).map(a => a.replace(/[\s.,-]/g, "").toLowerCase());
-const authors = list => list.map(a =>
-  aliases.indexOf(a.replace(/[\s.,-]/g, "").toLowerCase()) !== -1
-    ? `<strong>${esc(a)}</strong>` : esc(a)).join(", ");
+
+/* 공동 제1저자는 앞에서부터 equalFirst 명. 이름 뒤에 단검을 붙인다. */
+const EQUAL_MARK = "†";
+const authors = (list, equalFirst) => {
+  const shared = equalFirst > 0 ? equalFirst : 0;
+  return list.map((a, i) => {
+    const name = esc(a) + (i < shared ? `<sup>${EQUAL_MARK}</sup>` : "");
+    return aliases.indexOf(a.replace(/[\s.,-]/g, "").toLowerCase()) !== -1
+      ? `<strong>${name}</strong>` : name;
+  }).join(", ");
+};
 
 const entry = (period, body) =>
   `<div class="row"><div class="when">${esc(period)}</div><div class="what">${body}</div></div>`;
@@ -31,7 +39,9 @@ const eduExp = e => entry(e.period, [
 
 const pub = p => entry(p.year, [
   `<div class="t">${esc(p.title)}</div>`,
-  `<div class="a">${authors(p.authors || [])}</div>`,
+  `<div class="a">${authors(p.authors || [], p.equalFirst)}</div>`,
+  p.equalFirst > 0
+    ? `<div class="d">${EQUAL_MARK} These authors contributed equally.</div>` : "",
   `<div class="o"><em>${esc(p.venue)}</em>${p.note ? " " + esc(p.note) : ""}</div>`,
   p.links && p.links.doi
     ? `<div class="d">${esc(p.links.doi.replace(/^https?:\/\/doi\.org\//, "doi:"))}</div>` : ""
@@ -87,6 +97,7 @@ const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
   .o { color: #565F63; }
   .a { color: #565F63; }
   .a strong { color: #171B1D; font-weight: 600; }
+  .a sup { font-size: .7em; line-height: 0; vertical-align: super; }
   .d { font-size: 8.6pt; color: #8C9497; }
   ul { margin: 3pt 0 0; padding-left: 12pt; }
   li { margin-bottom: 1.5pt; }

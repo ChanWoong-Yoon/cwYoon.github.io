@@ -10,6 +10,8 @@
      authors   저자 배열. profile.js의 aliases와 일치하면 굵게 표시됩니다.
      venue     학술지명. 이탤릭으로 표시되므로 저널명만 적습니다.
      note      선택. 권(호), 페이지 등. venue 뒤에 이탤릭 없이 붙습니다.
+     equalFirst 선택. 공동 제1저자의 수. 앞에서부터 그 수만큼 이름 뒤에
+               단검(†)이 붙고, 저자 줄 아래에 설명이 한 줄 따라옵니다.
      selected  true이면 홈의 Selected work에 노출됩니다.
      links     선택. pdf / doi / code / project 중 있는 것만 적으면 됩니다.
 
@@ -47,6 +49,7 @@ const PUBLICATIONS = [
     year: 2021,
     title: "Recent Advances in Recording and Modulation Technologies for Next-Generation Neural Interfaces",
     authors: ["J.-W. Hong", "C. Yoon", "K. Jo", "J. H. Won", "S. Park"],
+    equalFirst: 3,
     venue: "iScience",
     note: "24(12), 103550 · Review",
     selected: true,

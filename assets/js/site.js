@@ -88,16 +88,27 @@
 
   /* ---------- publications ---------- */
 
-  function authorsHTML(authors) {
+  /* 공동 제1저자 표시. equalFirst 는 앞에서부터 몇 명이 공동 제1저자인지. */
+  var EQUAL_MARK = "†";
+
+  function authorsHTML(authors, equalFirst) {
     var aliases = (PROFILE.aliases || []).map(function (a) {
       return a.replace(/[\s.,-]/g, "").toLowerCase();
     });
-    return authors.map(function (author) {
+    var shared = equalFirst > 0 ? equalFirst : 0;
+    return authors.map(function (author, i) {
       var key = author.replace(/[\s.,-]/g, "").toLowerCase();
+      var name = esc(author) + (i < shared ? "<sup>" + EQUAL_MARK + "</sup>" : "");
       return aliases.indexOf(key) !== -1
-        ? '<span class="me">' + esc(author) + "</span>"
-        : esc(author);
+        ? '<span class="me">' + name + "</span>"
+        : name;
     }).join(", ");
+  }
+
+  function equalNoteHTML(pub) {
+    return pub.equalFirst > 0
+      ? '<p class="pub-equal">' + EQUAL_MARK + " These authors contributed equally.</p>"
+      : "";
   }
 
   var LINK_LABELS = { pdf: "PDF", doi: "DOI", code: "Code", project: "Project", slides: "Slides" };
@@ -117,7 +128,8 @@
 
     return '<article class="pub">' +
       '<h3 class="pub-title">' + esc(pub.title) + "</h3>" +
-      '<p class="pub-authors">' + authorsHTML(pub.authors || []) + "</p>" +
+      '<p class="pub-authors">' + authorsHTML(pub.authors || [], pub.equalFirst) + "</p>" +
+      equalNoteHTML(pub) +
       (venue ? '<p class="pub-venue">' + venue + "</p>" : "") +
       (linkHTML ? '<div class="pub-links">' + linkHTML + "</div>" : "") +
       "</article>";
@@ -202,7 +214,8 @@
       "<div>" +
         '<p class="entry-title">' + esc(pub.title) + "</p>" +
         (venue ? '<p class="entry-org">' + venue + "</p>" : "") +
-        '<p class="entry-detail pub-authors">' + authorsHTML(pub.authors || []) + "</p>" +
+        '<p class="entry-detail pub-authors">' + authorsHTML(pub.authors || [], pub.equalFirst) + "</p>" +
+        equalNoteHTML(pub) +
         (linkHTML ? '<div class="pub-links">' + linkHTML + "</div>" : "") +
       "</div></div>";
   }
