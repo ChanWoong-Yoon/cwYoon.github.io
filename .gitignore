@@ -9,3 +9,9 @@ assets/img/original/
 
 # make-cv.js 가 만드는 인쇄용 중간 산출물
 cv-print.html
+
+# 발표 구성 초안 (만든 뒤 삭제)
+deck-outline.draft.md
+
+# 랩미팅 발표 자료 (사이트에 배포되지 않도록)
+Labmeeting/
